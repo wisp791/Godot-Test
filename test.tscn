@@ -2,18 +2,20 @@
 
 [ext_resource type="Script" uid="uid://d0ca1qihtqpfj" path="res://scripts/cliff_growth.gd" id="2_ykrsh"]
 [ext_resource type="Texture2D" uid="uid://cwsx2tuhyi263" path="res://sprites/terrain/stones&cliffs.png" id="3_5tkv4"]
-[ext_resource type="Script" uid="uid://cbe3ntw6uti7s" path="res://scripts/hp_bar.gd" id="3_6uqi0"]
-[ext_resource type="Script" uid="uid://cd1t5e0myd4hk" path="res://scripts/player.gd" id="3_77dp3"]
+[ext_resource type="Script" uid="uid://cbe3ntw6uti7s" path="res://scripts/player/hp_bar.gd" id="3_6uqi0"]
+[ext_resource type="Script" uid="uid://cd1t5e0myd4hk" path="res://scripts/player/player.gd" id="3_77dp3"]
 [ext_resource type="Script" uid="uid://13ose2ah1kve" path="res://scripts/merchant_animation.gd" id="3_b0q6j"]
-[ext_resource type="Script" uid="uid://cs6rc2l0j570g" path="res://scripts/hp_component.gd" id="4_ppyta"]
+[ext_resource type="Script" uid="uid://cs6rc2l0j570g" path="res://scripts/player/hp_component.gd" id="4_ppyta"]
 [ext_resource type="Texture2D" uid="uid://b3ne10nfai720" path="res://sprites/player/16x32 Idle-Sheet.png" id="5_g14j6"]
 [ext_resource type="Texture2D" uid="uid://83fsanagj2p3" path="res://sprites/player/16x32 Jump-Sheet.png" id="6_xersf"]
 [ext_resource type="Texture2D" uid="uid://1ixvghxwb8i1" path="res://sprites/player/16x32 Run-Sheet.png" id="7_00tp4"]
 [ext_resource type="Texture2D" uid="uid://caxtnpspskbam" path="res://sprites/player/16x32 Walk-Sheet.png" id="8_77dp3"]
 [ext_resource type="Script" uid="uid://bnfd88tkwfg04" path="res://scripts/ground.gd" id="10_00tp4"]
-[ext_resource type="Script" uid="uid://bt876xktrhyfy" path="res://scripts/money.gd" id="10_77dp3"]
-[ext_resource type="Script" uid="uid://dkv4q5o2ys3c7" path="res://scripts/moneycounter.gd" id="12_5tkv4"]
+[ext_resource type="Script" uid="uid://bt876xktrhyfy" path="res://scripts/player/money.gd" id="10_77dp3"]
+[ext_resource type="Script" uid="uid://drjmp2kuaglgh" path="res://trick_component.gd" id="11_mhym6"]
+[ext_resource type="Script" uid="uid://dkv4q5o2ys3c7" path="res://scripts/player/moneycounter.gd" id="12_5tkv4"]
 [ext_resource type="Script" uid="uid://70b13m8c1pa0" path="res://scripts/interact.gd" id="13_0m0f1"]
+[ext_resource type="Script" uid="uid://drdau4nqjsc5i" path="res://trick_bar.gd" id="15_a3se8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ry2g"]
 size = Vector2(214.7324, 131.3619)
@@ -181,6 +183,9 @@ animations = [{
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6uqi0"]
 bg_color = Color(0.8392157, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhym6"]
+bg_color = Color(0.45882353, 0.88235295, 0, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_77x25"]
 size = Vector2(171, 38)
 
@@ -289,6 +294,9 @@ animation = &"jump"
 script = ExtResource("4_ppyta")
 characterBody2D = NodePath("..")
 
+[node name="TrickComponent" type="Node2D" parent="Player" unique_id=262983287]
+script = ExtResource("11_mhym6")
+
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1778486932]
 position = Vector2(71, -16)
 offset = Vector2(-85, -95)
@@ -321,10 +329,10 @@ script = ExtResource("10_77dp3")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Player/Camera2D/Money Counter" unique_id=2125870425 node_paths=PackedStringArray("control")]
 layout_mode = 0
-offset_left = -130.0
-offset_top = -70.0
-offset_right = 87.0
-offset_bottom = -45.0
+offset_left = 13.0
+offset_top = 17.0
+offset_right = 230.0
+offset_bottom = 42.0
 horizontal_alignment = 2
 script = ExtResource("12_5tkv4")
 control = NodePath("..")
@@ -352,6 +360,30 @@ value = 100.0
 show_percentage = false
 script = ExtResource("3_6uqi0")
 hp = NodePath("../../../HpComponent")
+
+[node name="Fanfare" type="Control" parent="Player/Camera2D" unique_id=1808544872]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = -232.0
+offset_top = -272.0
+offset_right = -192.0
+offset_bottom = -232.0
+scale = Vector2(0.52111125, 1.0327724)
+
+[node name="TrickBar" type="ProgressBar" parent="Player/Camera2D/Fanfare" unique_id=904936299]
+layout_mode = 0
+offset_left = 589.1257
+offset_top = 221.73326
+offset_right = 689.1257
+offset_bottom = 271.73328
+rotation = -1.5707964
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1, 0.25)
+theme_override_styles/fill = SubResource("StyleBoxFlat_mhym6")
+value = 100.0
+show_percentage = false
+script = ExtResource("15_a3se8")
 
 [node name="FloorArea" type="Area2D" parent="." unique_id=1997549763]
 position = Vector2(248, 35)
